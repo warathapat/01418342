@@ -134,6 +134,7 @@ footer{border-top:1px solid var(--line);margin-top:1rem;padding-top:1.2rem;
 .snip .gbox::placeholder{color:var(--dim)}
 button[disabled],button[disabled]:hover{opacity:.42;cursor:not-allowed;filter:none}
 .out .gm{color:var(--amber)}
+td a{color:var(--cyan);text-underline-offset:.15em}
 </style>
 </head>
 <body>
@@ -168,6 +169,8 @@ button[disabled],button[disabled]:hover{opacity:.42;cursor:not-allowed;filter:no
       <li>บอกได้ว่าเมธอดของอาร์เรย์ตัวไหนแก้ของเดิม ตัวไหนคืนตัวใหม่ และเลือกใช้ให้ถูกสถานการณ์</li>
       <li>อธิบายได้ว่าทำไมออบเจกต์สองตัวที่ข้างในเหมือนกันถึงไม่เท่ากัน</li>
       <li>เลือกตัวดำเนินการเปรียบเทียบได้ถูก โดยรู้ว่าอีกตัวแปลงชนิดข้อมูลให้เงียบ ๆ</li>
+      <li>เขียนฟังก์ชันที่เพิ่ม ลบ แก้ข้อมูลในรายการโดยคืนรายการใหม่ ด้วย arrow function, destructuring, spread, <code>map</code> และ <code>filter</code> ซึ่งเป็นรูปแบบเดียวกับการอัปเดต state ใน React</li>
+      <li>อ่านข้อความ error ในโค้ดที่ตัวเองไม่ได้เขียน หาบรรทัดที่ผิด แก้ และอธิบายได้ว่าของเดิมผิดเพราะอะไร</li>
     </ul>
   </section>
 
@@ -274,23 +277,40 @@ try {
 
   <section>
     <h2><span class="num">03</span>ปฏิบัติการประจำสัปดาห์</h2>
-    <p>แปลทุกฟังก์ชันใน <code>reference/original.c</code> มาเป็น JavaScript ในไฟล์ <code>src/bridge.js</code> ให้ผ่านครบทุกข้อ ชื่อของแต่ละเทสต์คือโจทย์ของข้อนั้น รันซ้ำได้ไม่จำกัดครั้ง คะแนนคิดจากจำนวนข้อที่ผ่านตอนปิดส่ง</p>
-    <div class="term" role="img" aria-label="ตัวอย่างผลการรัน npm run check แสดงข้อที่ผ่านและไม่ผ่าน">
-<span class="c">D:\mobile\lab02-js-bridge&gt;</span> npm run check
+    <p>คาบนี้สี่ชั่วโมง สลับฟังกับลงมือ แล็บมีสามส่วน แต่ละส่วนอยู่คนละไฟล์ ชื่อของแต่ละเทสต์คือโจทย์ของข้อนั้น รันซ้ำได้ไม่จำกัดครั้ง คะแนนคิดจากจำนวนข้อที่ผ่านตอนปิดส่ง</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th scope="col">ช่วง</th><th scope="col">ทำอะไร</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>กล่องทดลองในหัวข้อ 02 เดาก่อน แล้วค่อยรัน</td></tr>
+          <tr><td>2</td><td><a href="slides/week02.html">สไลด์ชุด 1</a> ตัวแปรเก็บอะไร</td></tr>
+          <tr><td>3</td><td><strong>ส่วน ก</strong> <code>src/bridge.js</code> แปลโค้ดจาก C ให้ผลเท่าเดิม · 12 ข้อ · 1.0 คะแนน</td></tr>
+          <tr><td>4</td><td>พัก แล้วต่อด้วย <a href="slides/week02b.html">สไลด์ชุด 2</a> เขียนแบบคืนของใหม่</td></tr>
+          <tr><td>5</td><td><strong>ส่วน ข</strong> <code>src/todo.js</code> อัปเดตรายการโดยไม่แก้ของเดิม · 8 ข้อ · 0.8 คะแนน</td></tr>
+          <tr><td>6</td><td><strong>ส่วน ค</strong> <code>src/diagnose.js</code> หาบั๊กสี่จุดในโค้ดที่คนอื่นเขียน แก้ แล้วเขียนคอมเมนต์ <code>// แก้:</code> บอกเหตุผล · 5 ข้อ · 0.5 คะแนน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="term" role="img" aria-label="ตัวอย่างผลการรัน npm run check แสดงสามส่วนและคะแนนแต่ละส่วน"><span class="c">D:\mobile\lab02-js-bridge&gt;</span> npm run check
 
-  ปฏิบัติการที่ 2  —  JavaScript สำหรับผู้ที่มาจาก C และ Java
-
+  ส่วน ก  แปลโค้ดจาก C  (src/bridge.js)
   <span class="ok">✓</span> toCelsius แปลงอุณหภูมิได้ถูกต้องทั้งค่าบวกและค่าลบ
   <span class="bad">✗</span> addItem ต้องไม่แก้อาร์เรย์เดิม แต่คืนอาร์เรย์ใหม่
-  <span class="bad">✗</span> countWords นับคำได้ถูกเมื่อมีช่องว่างซ้อนกันหลายช่อง
-  <span class="c">… อีก 9 ข้อ</span>
+  <span class="c">…</span>
+  ส่วน ค  วินิจฉัยโค้ดที่คนอื่นเขียน  (src/diagnose.js)
+  <span class="bad">✗</span> totalAfterDiscount คิดยอดรวมหลังหักส่วนลดได้ถูก  (Assignment to constant variable.)
+  <span class="c">…</span>
 
-  ผ่าน 1 จาก 12 ข้อ   คะแนนส่วนนี้ 0.17 จาก 2.00</div>
-    <p style="margin-top:1rem">ดาวน์โหลดไฟล์ของสัปดาห์นี้ และส่งงานที่ Google Classroom หัวข้อ <strong>ปฏิบัติการที่ 2</strong></p>
+  ส่วน ก  ผ่าน 1 จาก 12 ข้อ   0.08 จาก 1.00
+  ส่วน ข  ผ่าน 0 จาก 8 ข้อ   0.00 จาก 0.80
+  ส่วน ค  ผ่าน 0 จาก 5 ข้อ   0.00 จาก 0.50
+  รวม 0.08 จาก 2.30</div>
+    <p style="margin-top:1rem">ดาวน์โหลดไฟล์ของสัปดาห์นี้ แล้วส่ง <code>bridge.js</code> <code>todo.js</code> และ <code>diagnose.js</code> สามไฟล์ที่ Google Classroom หัวข้อ <strong>ปฏิบัติการที่ 2</strong></p>
     <div class="files">
-      <a class="file" href="files/lab02-js-bridge.zip" download><span class="name">lab02-js-bridge.zip</span><span class="what">โปรเจกต์ตั้งต้นและตัวตรวจ ไม่มี dependency ให้โหลด</span></a>
+      <a class="file" href="files/lab02-js-bridge.zip" download><span class="name">lab02-js-bridge.zip</span><span class="what">โปรเจกต์ตั้งต้นสามไฟล์และตัวตรวจ ไม่มี dependency ให้โหลด</span></a>
       <a class="file" href="files/01418342-lab02-sheet.pdf"><span class="name">01418342-lab02-sheet.pdf</span><span class="what">ใบแล็บหนึ่งหน้า สิ่งที่ต้องส่ง และเกณฑ์คะแนน</span></a>
-      <a class="file" href="slides/week02.html"><span class="name">สไลด์บรรยาย</span><span class="what">12 แผ่น มีโค้ดกดรันได้ เลื่อนด้วยลูกศร</span></a>
+      <a class="file" href="slides/week02.html"><span class="name">สไลด์ชุด 1</span><span class="what">ตัวแปรเก็บอะไร 12 แผ่น มีโค้ดกดรันได้</span></a>
+      <a class="file" href="slides/week02b.html"><span class="name">สไลด์ชุด 2</span><span class="what">เขียนแบบคืนของใหม่ 12 แผ่น แก้โค้ดในสไลด์แล้วรันได้</span></a>
     </div>
   </section>
 
@@ -301,10 +321,12 @@ try {
       <table>
         <thead><tr><th scope="col">อาการที่เห็น</th><th scope="col">ให้ย้อนไปดูตรงไหน</th></tr></thead>
         <tbody>
-          <tr><td>เทสต์บอกว่าอาร์เรย์เดิมถูกแก้ไปด้วย</td><td>บรรทัดที่เรียกเมธอดของอาร์เรย์ บางตัวแก้ของเดิม บางตัวคืนตัวใหม่</td></tr>
+          <tr><td>เทสต์บอกว่าของเดิมถูกแก้ หรือขึ้นว่า <code>object is not extensible</code> หรือ <code>read only property</code></td><td>บรรทัดที่เรียกเมธอดของอาร์เรย์ หรือบรรทัดที่กำหนดค่าให้ช่องในออบเจกต์ ตัวตรวจล็อกของที่ส่งเข้าไปไว้ จึงฟ้องทันทีที่มีการแก้</td></tr>
           <tr><td>เปรียบเทียบสองออบเจกต์ที่ข้างในเหมือนกันแล้วได้ <code>false</code></td><td>ตัวแปรเก็บอะไรไว้จริง ๆ ค่าหรือที่อยู่</td></tr>
           <tr><td>ตัวเลขกับสตริงเท่ากันทั้งที่ไม่ควรเท่า</td><td>ตัวดำเนินการเปรียบเทียบที่ใช้ มีสองแบบ</td></tr>
           <tr><td><code>npm</code> บอกว่าสคริปต์ถูกปิดไว้</td><td>หน้าต่างที่เปิดอยู่เป็น PowerShell หรือ Command Prompt</td></tr>
+          <tr><td>arrow function คืน <code>undefined</code> ทั้งที่เขียนออบเจกต์ไว้หลังลูกศร</td><td>ปีกกาหลังลูกศรถูกอ่านว่าเป็นอะไร ดูสไลด์ชุด 2 หน้า 4</td></tr>
+          <tr><td>ตัวตรวจบอกว่า <code>is not a function</code> ทั้งที่ฟังก์ชันยังอยู่ในไฟล์</td><td>คำว่า <code>export</code> หน้าฟังก์ชันยังอยู่ไหม</td></tr>
         </tbody>
       </table>
     </div>

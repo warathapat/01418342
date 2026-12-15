@@ -23,10 +23,12 @@ export const thaiOK = (() => {
 //   name/hint  ภาษาไทย ใช้ทั้งบนจอและในไฟล์
 //   en         ป้ายสั้นภาษาอังกฤษ ใช้บนจอเมื่อแสดงไทยไม่ได้
 //   info       true = แสดงเป็นข้อมูล ไม่นับผ่านหรือไม่ผ่าน
+//   section    ใส่แทนแถวปกติ เพื่อขึ้นหัวข้อย่อย (sectionEn สำหรับหน้าต่างแบบเก่า)
 export function report({ title, titleEn, rows, footer = [], footerEn = [] }) {
   const th = [];
   th.push('', `  ${title}`, '');
   for (const r of rows) {
+    if (r.section) { if (th[th.length - 1] !== '') th.push(''); th.push(`  ${r.section}`); continue; }
     const mark = r.info ? '·' : (r.ok ? '✓' : '✗');
     th.push(`  ${mark} ${r.name}`);
     if (!r.ok && !r.info && r.hint) {
@@ -46,6 +48,7 @@ export function report({ title, titleEn, rows, footer = [], footerEn = [] }) {
   const en = [];
   en.push('', `  ${titleEn}`, '');
   rows.forEach((r, i) => {
+    if (r.section) { if (en[en.length - 1] !== '') en.push(''); en.push(`  ${r.sectionEn || r.section}`); return; }
     const mark = r.info ? '[INFO]' : (r.ok ? '[ OK ]' : '[FAIL]');
     en.push(`  ${mark} ${r.en || 'item ' + (i + 1)}`);
   });

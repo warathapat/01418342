@@ -16,7 +16,8 @@ docs/                  รากของ GitHub Pages  (ตั้งที่ S
   files/               ไฟล์ที่นิสิตดาวน์โหลด (zip และใบแล็บ) สร้างจาก tools/build-zips.sh
 drafts/                สัปดาห์ที่ทำเสร็จแล้วแต่ยังไม่ปล่อย  โครงข้างในเหมือน docs/
   week02.html          พอถึงคาบ ย้ายไฟล์ในนี้เข้า docs/ ตามตำแหน่งเดิม
-  slides/week02.html
+  slides/week02.html   สไลด์ชุด 1 ตัวแปรเก็บอะไร
+  slides/week02b.html  สไลด์ชุด 2 เขียนแบบคืนของใหม่
   files/               zip และใบแล็บของสัปดาห์ที่ยังไม่ปล่อย
 labs/                  ซอร์สของโปรเจกต์ตั้งต้นแต่ละสัปดาห์  แก้ที่นี่
 tools/build-zips.sh    บีบอัด labs/ ทุกตัวไปไว้ที่ docs/files/ (หรือ drafts/files/ ถ้า zip อยู่ที่นั่น)

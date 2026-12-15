@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>บรรยายสัปดาห์ 2 ตัวแปรเก็บอะไร</title>
+<title>สัปดาห์ 2 ชุด 1 ตัวแปรเก็บอะไร</title>
 <meta name="description" content="สไลด์บรรยายสัปดาห์ที่ 2 ของรายวิชา 01418342">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -84,6 +84,11 @@ td.m,th.m{font-family:var(--font-mono);font-size:2.6cqh}
 .rule b{color:var(--amber)}
 
 svg{max-width:100%;height:auto;display:block}
+pre.ed{outline:none;cursor:text}
+pre.ed:focus{box-shadow:0 0 0 .35cqh var(--amber)}
+pre.ed::after{content:"แก้ได้";position:absolute;right:1.2cqw;top:.9cqh;font-size:1.9cqh;color:#7D8590;font-family:var(--font-ui)}
+pre.ed{position:relative}
+
 
 #bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;
   gap:1rem;font-size:.82rem;color:var(--dim);
@@ -108,7 +113,7 @@ svg{max-width:100%;height:auto;display:block}
     <h1>ตัวแปรเก็บอะไร</h1>
     <p class="big dim">JavaScript สำหรับผู้ที่มาจาก C และ Java</p>
   </div>
-  <p class="dim" style="font-size:2.7cqh">สี่สิบห้านาทีนี้อธิบายสี่เรื่องที่เพิ่งเจอในกล่องทดลอง ด้วยแนวคิดเดียว</p>
+  <p class="dim" style="font-size:2.7cqh">ชุดที่ 1 ของสอง · อธิบายสี่เรื่องที่เพิ่งเจอในกล่องทดลอง ด้วยแนวคิดเดียว</p>
 </section>
 
 <section class="slide">
@@ -185,7 +190,7 @@ console.log(a.x);  <span class="c">// 99</span></pre>
   <p class="kicker">คำถามที่ 2 และ 3</p>
   <h2>เทียบด้วย <span class="mono">===</span> คือเทียบว่าลูกศรชี้ที่เดียวกันไหม</h2>
   <div class="grow">
-    <pre id="c1">const จุดA = { x: 1, y: 2 };
+    <pre id="c1" class="ed">const จุดA = { x: 1, y: 2 };
 const จุดB = { x: 1, y: 2 };   <span class="c">// คนละก้อน</span>
 const จุดC = จุดA;             <span class="c">// ก้อนเดียวกัน</span>
 
@@ -203,7 +208,7 @@ console.log(จุดA === จุดC);</pre>
   <p class="kicker">คำถามที่ 4</p>
   <h2><span class="mono">const</span> ล็อกกล่อง ไม่ได้ล็อกของที่กล่องชี้ไป</h2>
   <div class="grow">
-    <pre id="c2">const รายการ = ['ก', 'ข'];
+    <pre id="c2" class="ed">const รายการ = ['ก', 'ข'];
 
 รายการ.push('ค');   <span class="c">// แก้ของที่ลูกศรชี้ไป ผ่าน</span>
 console.log(รายการ);
@@ -241,7 +246,7 @@ catch (e) { console.log('error:', e.message); }</pre>
   <p class="kicker">เรื่องที่ห้า ที่ยังไม่ได้ถาม</p>
   <h2>มีตัวเปรียบเทียบสองตัว ตัวหนึ่งแปลงชนิดให้เงียบ ๆ</h2>
   <div class="grow">
-    <pre id="c3">console.log("5 == '5'    ", 5 == '5');
+    <pre id="c3" class="ed">console.log("5 == '5'    ", 5 == '5');
 console.log("5 === '5'   ", 5 === '5');
 console.log("0 == ''     ", 0 == '');
 console.log("[] == false ", [] == false);</pre>
@@ -297,20 +302,20 @@ int countWords(const char *s) {
 <section class="slide">
   <div class="grow">
     <p class="kicker">ต่อจากนี้</p>
-    <h2>ไปทำปฏิบัติการที่ 2</h2>
+    <h2>ไปทำปฏิบัติการที่ 2 ส่วน ก</h2>
     <pre><span class="c">D:\mobile\lab02-js-bridge&gt;</span> npm run check
 
   <span class="ok">✓</span> toCelsius แปลงอุณหภูมิได้ถูกต้องทั้งค่าบวกและค่าลบ
   <span class="bad">✗</span> addItem ต้องไม่แก้อาร์เรย์เดิม แต่คืนอาร์เรย์ใหม่
-  <span class="c">… อีก 10 ข้อ</span></pre>
-    <p>ชื่อเทสต์คือโจทย์ รันซ้ำได้ไม่จำกัดครั้ง ติดตรงไหนยกมือ</p>
+  <span class="c">… ส่วน ก มี 12 ข้อ ทำให้ได้มากที่สุดก่อนพัก</span></pre>
+    <p>ชื่อเทสต์คือโจทย์ รันซ้ำได้ไม่จำกัดครั้ง ติดตรงไหนยกมือ หลังพักมีสไลด์ชุดที่ 2 แล้วต่อด้วยส่วน ข และ ค</p>
   </div>
 </section>
 
 </div></div>
 
 <div id="bar">
-  <span class="who"><a href="../week02.html" style="color:var(--cyan)">&larr; สัปดาห์ 2</a> · บรรยาย ตัวแปรเก็บอะไร</span>
+  <span class="who"><a href="../week02.html" style="color:var(--cyan)">&larr; สัปดาห์ 2</a> · บรรยายชุด 1 ตัวแปรเก็บอะไร · <a href="week02b.html" style="color:var(--cyan)">ชุด 2 &rarr;</a></span>
   <span class="nav">
     <button id="prev" aria-label="สไลด์ก่อนหน้า">←</button>
     <span class="count"><span id="cur">1</span> / <span id="tot">12</span></span>
@@ -335,7 +340,7 @@ int countWords(const char *s) {
   document.getElementById('prev').addEventListener('click', function () { go(i - 1); });
 
   document.addEventListener('keydown', function (e) {
-    if (e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+    if (e.target && (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || e.target.isContentEditable)) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
     else if (e.key === 'Home') { e.preventDefault(); go(0); }
@@ -358,7 +363,10 @@ int countWords(const char *s) {
     var b = ev.target.closest('button[data-run]');
     if (!b) return;
     var n = b.dataset.run;
-    var src = document.getElementById('c' + n).textContent;
+    // อ่านโค้ดจากกล่อง ถ้ามีการแก้สด บรรทัดใหม่อาจมาเป็น <br> จึงแปลงกลับเป็นขึ้นบรรทัดก่อน
+    var box = document.getElementById('c' + n).cloneNode(true);
+    box.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+    var src = box.textContent;
     var out = document.getElementById('o' + n);
     var lines = [];
     var fake = { log: function () { lines.push(Array.prototype.map.call(arguments, show).join(' ')); } };
@@ -372,6 +380,15 @@ int countWords(const char *s) {
       out.innerHTML = lines.map(function (l) { return '<span class="ok">▸</span> ' + esc(l); })
         .concat('<span class="bad">✗ ' + esc(e.name + ': ' + e.message) + '</span>').join('\n');
     }
+  });
+
+
+  // กล่องโค้ดที่มีคลาส ed แก้สดหน้าห้องได้ แล้วกดรันซ้ำ
+  document.querySelectorAll('pre.ed').forEach(function (el) {
+    try { el.contentEditable = 'plaintext-only'; } catch (e) { el.contentEditable = 'true'; }
+    if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+    el.spellcheck = false;
+    el.setAttribute('aria-label', 'โค้ดที่แก้ได้');
   });
 
   var m = /^#s(\d+)$/.exec(location.hash || '');
