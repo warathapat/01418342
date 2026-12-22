@@ -119,18 +119,24 @@ pre.ed{position:relative}
 <section class="slide">
   <p class="kicker">ทำไมต้องสนใจ</p>
   <h2>React ดูว่าข้อมูลเปลี่ยนไหมด้วย <span class="mono">===</span> มันไม่ได้ไล่ดูข้างใน</h2>
-  <div class="grow">
-    <pre id="c1" class="ed">let รายการ = ['ซื้อนม'];
+  <div class="grow cols" style="align-items:start;grid-template-columns:1.45fr 1fr">
+    <pre id="c1" class="ed" style="font-size:2.45cqh">let รายการ = ['ซื้อนม'];
 const ก่อน = รายการ;
 
-รายการ.push('ล้างจาน');                <span class="c">// แก้ของเดิม</span>
+รายการ.push('ล้างจาน'); <span class="c">// แก้ของเดิม</span>
 console.log('push แล้ว ยังตัวเดิมไหม', ก่อน === รายการ);
 
-รายการ = [...รายการ, 'ส่งการบ้าน'];     <span class="c">// สร้างอาร์เรย์ใหม่</span>
-console.log('สร้างใหม่ ยังตัวเดิมไหม', ก่อน === รายการ);</pre>
-    <div class="runrow"><button data-run="1">รันดู</button>
-      <span class="note">ได้ <code>true</code> เมื่อไร React จะถือว่าไม่มีอะไรเปลี่ยน แล้วไม่วาดหน้าจอใหม่</span></div>
-    <pre class="out" id="o1"><span class="c">รอกดรัน</span></pre>
+รายการ = [...รายการ, 'ส่งการบ้าน']; <span class="c">// สร้างอาร์เรย์ใหม่</span>
+console.log('สร้างใหม่ ยังตัวเดิมไหม', ก่อน === รายการ);
+
+console.log('ก่อน', ก่อน); <span class="c">// ก้อนเก่า</span>
+console.log('รายการ', รายการ); <span class="c">// ก้อนใหม่</span></pre>
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <div class="runrow"><button data-run="1">รันดู</button></div>
+      <pre class="out" id="o1" style="font-size:2.45cqh"><span class="c">รอกดรัน</span></pre>
+      <p class="dim" style="font-size:2.8cqh">ได้ <code>true</code> เมื่อไร React จะถือว่าไม่มีอะไรเปลี่ยน แล้วไม่วาดหน้าจอใหม่</p>
+      <p class="dim" style="font-size:2.8cqh">ชื่อ <code>รายการ</code> เดิม แต่ชี้ก้อนใหม่ ส่วน <code>ก่อน</code> ยังชี้ก้อนเก่า ซึ่งโดน push ไปแล้ว</p>
+    </div>
   </div>
 </section>
 
