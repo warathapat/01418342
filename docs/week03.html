@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>01418342 สัปดาห์ 3</title>
+<meta name="description" content="ปฏิบัติการสัปดาห์ที่ 3 ของรายวิชา 01418342 — Promise และ async/await">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: หน้าเดียวต่อสัปดาห์ — หัวเรื่องติดบน แล้วไล่ลงเป็นบล็อก โดยบล็อก "ลองรันดู" เป็นแกนกลางของหน้า */
+:root{
+  --bg:#FBFAF7; --card:#FFFFFF; --ink:#16191D; --dim:#5C636E; --line:#DFDCD4;
+  --cyan:#0B7A96; --green:#1A7F37; --amber:#9A6412; --violet:#6B46C1;
+  --term-bg:#0D1117; --term-ink:#C9D1D9;
+  --font-ui:"IBM Plex Sans Thai",system-ui,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1117; --card:#161B22; --ink:#E6EDF3; --dim:#8B949E; --line:#263040;
+  --cyan:#61DAFB; --green:#3FB950; --amber:#F0A93B; --violet:#A371F7;
+  --term-bg:#010409; --term-ink:#C9D1D9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1117; --card:#161B22; --ink:#E6EDF3; --dim:#8B949E; --line:#263040;
+  --cyan:#61DAFB; --green:#3FB950; --amber:#F0A93B; --violet:#A371F7;
+  --term-bg:#010409; --term-ink:#C9D1D9; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  font-size:16px;line-height:1.72;margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:10;background:var(--bg)}
+.wrap{max-width:62rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;
+  background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;padding-block:.7rem}
+.course{font-weight:700;letter-spacing:.01em}
+.course span{color:var(--cyan)}
+nav.weeks{display:flex;flex-wrap:wrap;gap:.3rem;margin-left:auto;min-width:0}
+nav.weeks a{font-family:var(--font-mono);font-size:.76rem;text-decoration:none;color:var(--dim);
+  border:1px solid var(--line);border-radius:4px;padding:.1rem .42rem}
+nav.weeks a[aria-current="page"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan);font-weight:500}
+nav.weeks a:hover{color:var(--ink)}
+nav.weeks .soon{font-family:var(--font-mono);font-size:.76rem;color:var(--line);
+  border:1px solid var(--line);border-radius:4px;padding:.1rem .42rem}
+a.file{text-decoration:none;color:inherit;display:block}
+a.file:hover{border-color:var(--cyan)}
+
+main .wrap{padding-block:2rem 4rem;display:flex;flex-direction:column;gap:2.6rem}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 .3rem}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.28;margin:0 0 .6rem;
+  font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:1.18rem;margin:0 0 .7rem;font-weight:600;text-wrap:balance}
+h2 .num{font-family:var(--font-mono);color:var(--cyan);font-size:.95rem;margin-right:.5rem}
+p{margin:0 0 .8rem;max-width:63ch}
+p:last-child{margin-bottom:0}
+.lede{font-size:1.02rem;color:var(--dim);max-width:64ch}
+code{font-family:var(--font-mono);font-size:.88em;
+  background:color-mix(in srgb,var(--cyan) 12%,transparent);
+  padding:.08em .34em;border-radius:3px}
+
+section{border-top:1px solid var(--line);padding-top:1.5rem}
+section:first-of-type{border-top:0;padding-top:0}
+
+ul.goals{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+ul.goals li{display:flex;gap:.6rem;align-items:flex-start}
+ul.goals li::before{content:"";flex:none;width:.52rem;height:.52rem;margin-top:.6rem;
+  border-radius:2px;background:var(--cyan)}
+
+/* ลองรันดู */
+.runner{display:grid;gap:1rem}
+.snip{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.snip > h3{margin:0;font-size:.94rem;font-weight:600;padding:.7rem .9rem;
+  border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:baseline}
+.snip > h3 .tag{font-family:var(--font-mono);font-size:.72rem;color:var(--amber);
+  letter-spacing:.06em;text-transform:uppercase;flex:none}
+.snip textarea{width:100%;border:0;resize:vertical;display:block;min-height:10.6rem;
+  font-family:var(--font-mono);font-size:.84rem;line-height:1.66;
+  padding:.8rem .9rem;background:transparent;color:var(--ink)}
+.snip textarea:focus{outline:2px solid var(--cyan);outline-offset:-2px}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  padding:.6rem .9rem;border-top:1px solid var(--line)}
+button{font-family:var(--font-ui);font-size:.86rem;font-weight:600;cursor:pointer;
+  border-radius:5px;padding:.34rem .85rem;border:1px solid var(--cyan);
+  background:var(--cyan);color:var(--bg)}
+button.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.hint{font-size:.8rem;color:var(--dim);margin-left:auto;min-width:0}
+.out{font-family:var(--font-mono);font-size:.82rem;line-height:1.7;white-space:pre-wrap;
+  word-break:break-word;background:var(--term-bg);color:var(--term-ink);
+  padding:.8rem .9rem;margin:0;overflow-x:auto;border-top:1px solid var(--line)}
+.out .ok{color:var(--green)}
+.out .bad{color:#FF7B72}
+.out .note{color:#7D8590}
+
+.term{background:var(--term-bg);color:var(--term-ink);border-radius:8px;
+  font-family:var(--font-mono);font-size:.82rem;line-height:1.85;
+  padding:1rem 1.1rem;overflow-x:auto;border:1px solid var(--line);
+  white-space:pre-wrap;word-break:break-word}
+.term .ok{color:var(--green)}
+.term .bad{color:#FF7B72}
+.term .c{color:#7D8590}
+
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.scroller{overflow-x:auto;min-width:0}
+th,td{text-align:left;vertical-align:top;padding:.56rem .7rem;border:1px solid var(--line)}
+th{background:color-mix(in srgb,var(--cyan) 9%,transparent);font-weight:600;font-size:.86rem}
+
+.files{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.file{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:.8rem .9rem}
+.file .name{font-family:var(--font-mono);font-size:.84rem;color:var(--cyan);
+  word-break:break-all;display:block;margin-bottom:.2rem}
+.file .what{font-size:.86rem;color:var(--dim)}
+
+.callout{border-left:3px solid var(--amber);
+  background:color-mix(in srgb,var(--amber) 10%,transparent);
+  padding:.8rem 1rem;border-radius:0 6px 6px 0}
+.callout strong{color:var(--amber)}
+footer{border-top:1px solid var(--line);margin-top:1rem;padding-top:1.2rem;
+  font-size:.84rem;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ช่องเดาก่อนรัน  ปุ่มรันจะปลดล็อกเมื่อช่องนี้มีข้อความ */
+.guess{border-top:1px dashed var(--line);padding:.7rem .9rem .25rem}
+.guess label{display:block;font-size:.8rem;font-weight:600;color:var(--amber);margin-bottom:.4rem}
+.guess label .why{font-weight:400;color:var(--dim)}
+.snip .gbox{min-height:4.4rem;font-family:var(--font-ui);font-size:.86rem;line-height:1.6;
+  padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.snip .gbox:focus{outline:2px solid var(--amber);outline-offset:-2px}
+.snip .gbox::placeholder{color:var(--dim)}
+button[disabled],button[disabled]:hover{opacity:.42;cursor:not-allowed;filter:none}
+.out .gm{color:var(--amber)}
+td a{color:var(--cyan);text-underline-offset:.15em}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="course">01418342 <span>การพัฒนาแอปบนอุปกรณ์เคลื่อนที่</span></div>
+    <nav class="weeks" aria-label="สัปดาห์">
+      <a href="index.html" title="หน้ารวม">ดัชนี</a>
+      <a href="week01.html">1</a><a href="week02.html">2</a><a href="week03.html" aria-current="page">3</a>
+      <span class="soon">4</span><span class="soon">5</span>
+      <span class="soon">6</span><span class="soon">7</span><span class="soon">8</span>
+      <span class="soon">9</span><span class="soon">10</span><span class="soon">11</span>
+      <span class="soon">12</span><span class="soon">13</span><span class="soon">14</span>
+      <span class="soon">15</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <p class="eyebrow">สัปดาห์ 3 · ภาคปลาย 2569</p>
+    <h1>การทำงานแบบอะซิงโครนัส Promise และ async/await</h1>
+    <p class="lede">ใน C เวลาต้องรอ เช่น <code>sleep</code> หรือ <code>scanf</code> โปรแกรมทั้งตัวจะหยุดรอ แอปมือถือทำแบบนั้นไม่ได้ เพราะระหว่างรอ ผู้ใช้กดอะไรก็ไม่ตอบสนอง สัปดาห์นี้เรียนวิธีรอแบบที่จอไม่ค้าง ซึ่งจะได้ใช้ทุกครั้งที่แอปดึงข้อมูลจากเน็ตหรือจากฐานข้อมูล</p>
+  </section>
+
+  <section>
+    <h2><span class="num">01</span>จบสัปดาห์นี้ต้องทำอะไรได้</h2>
+    <ul class="goals">
+      <li>อธิบายได้ว่าทำไมแอปหยุดรอแบบ <code>sleep</code> ใน C ไม่ได้ และ JavaScript ใช้คิวงานแทนอย่างไร</li>
+      <li>บอกได้ว่าฟังก์ชันไหนคืน Promise และใช้ <code>await</code> เอาค่าออกมาก่อนใช้</li>
+      <li>สร้าง Promise ที่รอตามเวลาที่กำหนดได้เอง</li>
+      <li>จับ error ของ Promise ด้วย try/catch ที่มี <code>await</code> อยู่ข้างใน</li>
+      <li>เรียกงานที่ไม่ต้องรอกันพร้อมกันด้วย <code>Promise.all</code> โดยผลยังเรียงตามลำดับเดิม</li>
+      <li>หาบั๊กของโค้ด async ที่รันได้โดยไม่มี error แต่ได้ผลผิด แก้ แล้วอธิบายเหตุผลได้</li>
+      <li>โหลดข้อมูลตอนเปิดแอป แล้วแสดงสถานะกำลังโหลด สำเร็จ และไม่สำเร็จ ได้ถูกจังหวะ</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>ลองรันดูก่อน</h2>
+    <p>สี่กล่องนี้คือสี่เรื่องที่คนเขียน C มาแล้วเดาผิดบ่อยที่สุดเมื่อเจอโค้ดที่ต้องรอ <strong>อ่านโค้ดแล้วเขียนผลลัพธ์ที่คิดว่าจะได้ลงช่องสีเหลืองก่อน</strong> ปุ่มรันจะกดได้เมื่อเขียนแล้ว ผลที่มาทีหลังจะขึ้นตามมาเองพร้อมเวลาสีเทา ทุกอย่างทำงานในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร และไม่มีการส่งข้อมูลไปที่ไหน</p>
+
+    <div class="runner">
+
+      <article class="snip">
+        <h3><span class="tag">คิวงาน</span>setTimeout 0 ทำทันทีหรือเปล่า</h3>
+        <label class="sr-only" for="s1">โค้ดตัวอย่างที่หนึ่ง</label>
+        <textarea id="s1" spellcheck="false">console.log('A');
+setTimeout(() =&gt; console.log('B'), 0);
+console.log('C');</textarea>
+        <div class="guess">
+          <label for="g1">เดาก่อน แล้วปุ่มรันจะปลดล็อก <span class="why">— เขียนตัวอักษรตามลำดับที่ขึ้น</span></label>
+          <textarea id="g1" class="gbox" rows="3" spellcheck="false" placeholder="เดาเลย ผิดได้ ไม่มีใครเห็น ไม่ได้ส่งไปที่ไหน"></textarea>
+        </div>
+        <div class="bar">
+          <button data-run="s1" disabled>รัน</button>
+          <button class="ghost" data-reset="s1">คืนค่าเดิม</button>
+          <span class="hint">ใน C บรรทัดที่อยู่ก่อนทำก่อนเสมอ</span>
+        </div>
+        <pre class="out" id="o1"><span class="note">กดปุ่มรันเพื่อดูผล</span></pre>
+      </article>
+
+      <article class="snip">
+        <h3><span class="tag">async</span>return 100 แล้วได้อะไรกลับมา</h3>
+        <label class="sr-only" for="s2">โค้ดตัวอย่างที่สอง</label>
+        <textarea id="s2" spellcheck="false">async function getPrice() {
+  return 100;
+}
+
+const p = getPrice();
+console.log(p + 1);
+console.log(p === 100);</textarea>
+        <div class="guess">
+          <label for="g2">เดาก่อน แล้วปุ่มรันจะปลดล็อก <span class="why">— เขียนผลทั้งสองบรรทัด</span></label>
+          <textarea id="g2" class="gbox" rows="3" spellcheck="false" placeholder="เดาเลย ผิดได้ ไม่มีใครเห็น ไม่ได้ส่งไปที่ไหน"></textarea>
+        </div>
+        <div class="bar">
+          <button data-run="s2" disabled>รัน</button>
+          <button class="ghost" data-reset="s2">คืนค่าเดิม</button>
+          <span class="hint">ใน C ฟังก์ชันที่ return 100 คนเรียกก็ได้ 100</span>
+        </div>
+        <pre class="out" id="o2"><span class="note">กดปุ่มรันเพื่อดูผล</span></pre>
+      </article>
+
+      <article class="snip">
+        <h3><span class="tag">await</span>await หยุดใครบ้าง</h3>
+        <label class="sr-only" for="s3">โค้ดตัวอย่างที่สาม</label>
+        <textarea id="s3" spellcheck="false">async function f() {
+  console.log(1);
+  await null;
+  console.log(3);
+}
+
+f();
+console.log(2);</textarea>
+        <div class="guess">
+          <label for="g3">เดาก่อน แล้วปุ่มรันจะปลดล็อก <span class="why">— เขียนตัวเลขตามลำดับที่ขึ้น</span></label>
+          <textarea id="g3" class="gbox" rows="3" spellcheck="false" placeholder="เดาเลย ผิดได้ ไม่มีใครเห็น ไม่ได้ส่งไปที่ไหน"></textarea>
+        </div>
+        <div class="bar">
+          <button data-run="s3" disabled>รัน</button>
+          <button class="ghost" data-reset="s3">คืนค่าเดิม</button>
+          <span class="hint">await หยุดทั้งโปรแกรมแบบ sleep ใน C หรือเปล่า</span>
+        </div>
+        <pre class="out" id="o3"><span class="note">กดปุ่มรันเพื่อดูผล</span></pre>
+      </article>
+
+      <article class="snip">
+        <h3><span class="tag">error</span>try/catch จับได้ไหม</h3>
+        <label class="sr-only" for="s4">โค้ดตัวอย่างที่สี่</label>
+        <textarea id="s4" spellcheck="false">async function boom() {
+  throw new Error('พัง');
+}
+
+try {
+  boom();
+  console.log('ไม่พัง?');
+} catch (e) {
+  console.log('จับได้', e.message);
+}
+console.log('จบ');</textarea>
+        <div class="guess">
+          <label for="g4">เดาก่อน แล้วปุ่มรันจะปลดล็อก <span class="why">— เขียนผลทุกบรรทัด ถ้าคิดว่ามี error ให้บอกด้วยว่าขึ้นตรงไหน</span></label>
+          <textarea id="g4" class="gbox" rows="3" spellcheck="false" placeholder="เดาเลย ผิดได้ ไม่มีใครเห็น ไม่ได้ส่งไปที่ไหน"></textarea>
+        </div>
+        <div class="bar">
+          <button data-run="s4" disabled>รัน</button>
+          <button class="ghost" data-reset="s4">คืนค่าเดิม</button>
+          <span class="hint">บรรทัดสีแดงคือ error ที่ไม่มีใครจับ</span>
+        </div>
+        <pre class="out" id="o4"><span class="note">กดปุ่มรันเพื่อดูผล</span></pre>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>ปฏิบัติการประจำสัปดาห์</h2>
+    <p>คาบนี้สี่ชั่วโมง สลับฟังกับลงมือ แล็บมีสามส่วน แต่ละส่วนอยู่คนละไฟล์ ชื่อของแต่ละเทสต์คือโจทย์ของข้อนั้น รันซ้ำได้ไม่จำกัดครั้ง คะแนนคิดจากจำนวนข้อที่ผ่านตอนปิดส่ง</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th scope="col">ช่วง</th><th scope="col">ทำอะไร</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>กล่องทดลองในหัวข้อ 02 เดาก่อน แล้วค่อยรัน</td></tr>
+          <tr><td>2</td><td><a href="slides/week03.html">สไลด์ชุด 1</a> รอแบบไม่ให้จอค้าง</td></tr>
+          <tr><td>3</td><td><strong>ส่วน ก</strong> <code>src/shop.js</code> เขียนฟังก์ชันที่ต้องรอ · 10 ข้อ · 1.0 คะแนน</td></tr>
+          <tr><td>4</td><td>พัก แล้วต่อด้วย <a href="slides/week03b.html">สไลด์ชุด 2</a> เอา async เข้าแอป</td></tr>
+          <tr><td>5</td><td><strong>ส่วน ข</strong> <code>src/diagnose.js</code> หาบั๊กสี่จุดในโค้ดที่คนอื่นเขียน แก้ แล้วเขียนคอมเมนต์ <code>// แก้:</code> บอกเหตุผล · 7 ข้อ · 0.8 คะแนน</td></tr>
+          <tr><td>6</td><td><strong>ส่วน ค</strong> <code>src/load.js</code> โหลดรายการงานตอนเปิดแอป · 5 ข้อ · 0.5 คะแนน</td></tr>
+          <tr><td>7</td><td>ประกอบแอป todo ผู้สอนเขียนหน้าจอให้ดู นิสิตเติมโค้ด JavaScript เอง โดยใช้ <code>todo.js</code> ของตัวเองจากปฏิบัติการที่ 2 กับ <code>load.js</code> จากส่วน ค</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="term" role="img" aria-label="ตัวอย่างผลการรัน npm run check แสดงสามส่วนและคะแนนแต่ละส่วน"><span class="c">D:\mobile\lab03-async&gt;</span> npm run check
+
+  ส่วน ก  เขียนฟังก์ชันที่ต้องรอ  (src/shop.js)
+  <span class="ok">✓</span> sleep คืน Promise ออกมา ไม่ใช่ undefined
+  <span class="bad">✗</span> sleep รอนานประมาณเท่ากับจำนวนมิลลิวินาทีที่ให้ แล้วจึงสำเร็จ
+  <span class="c">…</span>
+  ส่วน ข  วินิจฉัยโค้ดที่คนอื่นเขียน  (src/diagnose.js)
+  <span class="bad">✗</span> safeName คืน "ไม่ทราบชื่อ" เมื่อไม่พบผู้ใช้ โดยไม่ปล่อยให้ error หลุดออกมา  (ไม่พบผู้ใช้ id 99)
+  <span class="c">…</span>
+
+  ส่วน ก  ผ่าน 1 จาก 10 ข้อ   0.10 จาก 1.00
+  ส่วน ข  ผ่าน 0 จาก 7 ข้อ   0.00 จาก 0.80
+  ส่วน ค  ผ่าน 0 จาก 5 ข้อ   0.00 จาก 0.50
+  รวม 0.10 จาก 2.30</div>
+    <p style="margin-top:1rem">ดาวน์โหลดไฟล์ของสัปดาห์นี้ แล้วส่ง <code>shop.js</code> <code>diagnose.js</code> และ <code>load.js</code> สามไฟล์ที่ Google Classroom หัวข้อ <strong>ปฏิบัติการที่ 3</strong></p>
+    <div class="files">
+      <a class="file" href="files/lab03-async.zip" download><span class="name">lab03-async.zip</span><span class="what">โปรเจกต์ตั้งต้นสามไฟล์ เซิร์ฟเวอร์จำลอง และตัวตรวจ ไม่มี dependency ให้โหลด</span></a>
+      <a class="file" href="files/01418342-lab03-sheet.pdf"><span class="name">01418342-lab03-sheet.pdf</span><span class="what">ใบแล็บหนึ่งหน้า สิ่งที่ต้องส่ง และเกณฑ์คะแนน</span></a>
+      <a class="file" href="slides/week03.html"><span class="name">สไลด์ชุด 1</span><span class="what">รอแบบไม่ให้จอค้าง 12 แผ่น โค้ดกดรันได้และแสดงเวลาที่แต่ละบรรทัดขึ้น</span></a>
+      <a class="file" href="slides/week03b.html"><span class="name">สไลด์ชุด 2</span><span class="what">เอา async เข้าแอป 6 แผ่น</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>ถ้าติด ให้ดูตรงนี้</h2>
+    <p>ใบแล็บบอกอาการไว้ แต่ไม่บอกคำตอบ ให้ลองย้อนดูเองก่อน</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th scope="col">อาการที่เห็น</th><th scope="col">ให้ย้อนไปดูตรงไหน</th></tr></thead>
+        <tbody>
+          <tr><td>ได้ <code>undefined</code> หรือข้อความมีคำว่า <code>[object Promise]</code></td><td>บรรทัดที่เรียกฟังก์ชันที่คืน Promise มี <code>await</code> หรือยัง</td></tr>
+          <tr><td><code>await is only valid in async functions</code></td><td>ฟังก์ชันที่ครอบ <code>await</code> อยู่ ประกาศเป็น <code>async</code> หรือยัง</td></tr>
+          <tr><td>เขียน try/catch แล้ว แต่เทสต์บอกว่า error ยังหลุดออกมา</td><td>Promise พังข้างใน try หรือพังหลังจาก try จบไปแล้ว ดูสไลด์ชุด 1 หน้า 9</td></tr>
+          <tr><td>เทสต์ขึ้นว่าไม่เสร็จภายใน 2 วินาที</td><td>Promise ที่สร้างเองได้เรียก <code>resolve</code> ตอนไหน หรือไม่ได้เรียกเลย</td></tr>
+          <tr><td>ผลถูก แต่ตกข้อที่ให้ขอข้อมูลพร้อมกัน</td><td>รอทีละคนอยู่หรือเปล่า ดูสไลด์ชุด 1 หน้า 10</td></tr>
+          <tr><td>ยอดรวมได้ 0 ทั้งที่มีคำสั่งซื้อ</td><td>ฟังก์ชัน return ไปก่อนที่งานข้างในจะเสร็จหรือเปล่า</td></tr>
+          <tr><td><code>npm</code> บอกว่าสคริปต์ถูกปิดไว้</td><td>หน้าต่างที่เปิดอยู่เป็น PowerShell หรือ Command Prompt</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:1.1rem">
+      <strong>แอป todo ต้องใช้ todo.js ของตัวเองจากปฏิบัติการที่ 2</strong> ถ้ายังทำส่วน ข ของสัปดาห์ที่แล้วไม่ครบ ปุ่มไหนที่เรียกฟังก์ชันที่ยังไม่ได้เขียนจะไม่ทำงาน เก็บงานไว้ที่ไดรฟ์ D หรือ OneDrive ไม่ใช่ Desktop
+    </div>
+  </section>
+
+  <footer>
+    01418342 การออกแบบและพัฒนาโปรแกรมประยุกต์สำหรับอุปกรณ์เคลื่อนที่ · ภาควิชาวิทยาการคำนวณและเทคโนโลยีดิจิทัล คณะศิลปศาสตร์และวิทยาศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน · ผู้สอน อ.ดร.วรัทภพ ธภัทรสุวรรณ
+  </footer>
+
+</div>
+</main>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+
+<script>
+(function () {
+  var original = {};
+  ['s1','s2','s3','s4'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) original[id] = el.value;
+  });
+
+  function show(v) {
+    if (typeof v === 'string') return v;
+    if (v === undefined) return 'undefined';
+    if (v === null) return 'null';
+    if (v && typeof v.then === 'function') return 'Promise { … }';
+    if (v instanceof Error) return v.name + ': ' + v.message;
+    if (Array.isArray(v)) return '[' + v.map(show).join(', ') + ']';
+    if (typeof v === 'object') {
+      try { return JSON.stringify(v); } catch (e) { return String(v); }
+    }
+    return String(v);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // รันแบบ async เพื่อให้ใช้ await ได้ ผลจาก setTimeout หรือ Promise ที่มาทีหลังจะขึ้นตามมาเองพร้อมเวลา
+  // error ที่ไม่มีใครจับก็แสดงเป็นบรรทัดสีแดง
+  var seq = {};
+  // error ที่ไม่มีใครจับ ส่งไปแสดงที่กล่องที่กดรันล่าสุดกล่องเดียว
+  var lastFail = null;
+  window.addEventListener('unhandledrejection', function (e) {
+    if (lastFail) { e.preventDefault(); lastFail(e.reason); }
+  });
+  function run(id) {
+    var src = document.getElementById(id).value;
+    var out = document.getElementById('o' + id.slice(1));
+    var gEl = document.getElementById('g' + id.slice(1));
+    var guess = gEl ? gEl.value.trim() : '';
+    var head = guess
+      ? '<span class="gm">ที่เดาไว้</span>\n' + esc(guess) +
+        '\n\n<span class="gm">ผลจริง</span>\n'
+      : '';
+    var my = seq[id] = (seq[id] || 0) + 1, t0 = performance.now(), lines = [];
+    function stamp() {
+      var s = (performance.now() - t0) / 1000;
+      return s >= 0.05 ? ' <span class="note">· ' + s.toFixed(1) + ' วิ</span>' : '';
+    }
+    function add(h) {
+      if (seq[id] !== my) return;
+      lines.push(h);
+      out.innerHTML = head + lines.join('\n');
+    }
+    function fail(e, tag) { add('<span class="bad">✗ ' + (tag || '') + esc(show(e)) + '</span>' + stamp()); }
+    var fake = {
+      log: function () {
+        add('<span class="ok">▸</span> ' + esc(Array.prototype.map.call(arguments, show).join(' ')) + stamp());
+      }
+    };
+    fake.info = fake.warn = fake.error = fake.log;
+    lastFail = function (r) { fail(r, 'ไม่มีใครจับ error นี้  '); };
+    out.innerHTML = head + '<span class="note">กำลังรัน…</span>';
+    var p;
+    try { p = new Function('console', '"use strict";\nreturn (async () => {\n' + src + '\n})();')(fake); }
+    catch (e) { fail(e); return; }
+    p.then(null, function (e) { fail(e); });
+    setTimeout(function () {
+      if (seq[id] === my && !lines.length)
+        out.innerHTML = head + '<span class="note">รันผ่านแล้ว แต่ไม่มี console.log ให้แสดง</span>';
+    }, 1500);
+  }
+
+  // ---- ยืดช่องข้อความให้พอดีกับเนื้อหา ----
+  // กล่องโค้ดของบางข้อยาวกว่าความสูงตั้งต้น ถ้าไม่ยืดจะตัดบรรทัดสุดท้ายหาย
+  function grow(el) {
+    el.style.height = 'auto';
+    el.style.height = (el.scrollHeight + 2) + 'px';
+  }
+
+  function autoGrow(el) {
+    if (!el) return;
+    grow(el);
+    el.addEventListener('input', function () { grow(el); });
+  }
+
+  // ---- ประตูเดาก่อนรัน ----
+  // ปุ่มรันของกล่องไหนจะกดได้ เมื่อช่องเดาของกล่องนั้นมีข้อความ
+  var KEY = 'w3guess:';
+
+  function store(id, v) {
+    try { window.localStorage.setItem(KEY + id, v); } catch (e) {}
+  }
+  function recall(id) {
+    try { return window.localStorage.getItem(KEY + id) || ''; } catch (e) { return ''; }
+  }
+
+  function sync(id) {
+    var g = document.getElementById('g' + id.slice(1));
+    var b = document.querySelector('button[data-run="' + id + '"]');
+    if (!g || !b) return;
+    var ready = g.value.trim().length > 0;
+    b.disabled = !ready;
+    b.title = ready ? '' : 'เขียนคำตอบที่เดาลงช่องด้านบนก่อน';
+  }
+
+  ['s1','s2','s3','s4'].forEach(function (id) {
+    autoGrow(document.getElementById(id));
+    var g = document.getElementById('g' + id.slice(1));
+    if (!g) return;
+    g.value = recall(id);              // กันเผลอรีเฟรชหน้ากลางคาบ
+    grow(g);
+    sync(id);
+    g.addEventListener('input', function () { grow(g); store(id, g.value); sync(id); });
+  });
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.run) run(b.dataset.run);
+    if (b.dataset.reset) {
+      var id = b.dataset.reset;
+      document.getElementById(id).value = original[id];
+      grow(document.getElementById(id));
+      document.getElementById('o' + id.slice(1)).innerHTML =
+        '<span class="note">กดปุ่มรันเพื่อดูผล</span>';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สัปดาห์ 3 ชุด 1 รอแบบไม่ให้จอค้าง</title>
+<meta name="description" content="สไลด์บรรยายสัปดาห์ที่ 3 ชุดที่ 1 ของรายวิชา 01418342">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: เวที 16:9 หนึ่งสไลด์ต่อหน้าจอ เลื่อนด้วยลูกศร เนื้อหาไล่จากคำถามไปหาแบบจำลองแล้วกลับมาตอบทีละข้อ */
+:root{
+  --bg:#FBFAF7; --card:#FFFFFF; --ink:#16191D; --dim:#5C636E; --line:#DFDCD4;
+  --cyan:#0B7A96; --green:#1A7F37; --amber:#9A6412; --red:#B3261E;
+  --term-bg:#0D1117; --term-ink:#C9D1D9;
+  --font-ui:"IBM Plex Sans Thai",system-ui,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1117; --card:#161B22; --ink:#E6EDF3; --dim:#8B949E; --line:#263040;
+  --cyan:#61DAFB; --green:#3FB950; --amber:#F0A93B; --red:#FF7B72;
+  --term-bg:#010409; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1117; --card:#161B22; --ink:#E6EDF3; --dim:#8B949E; --line:#263040;
+  --cyan:#61DAFB; --green:#3FB950; --amber:#F0A93B; --red:#FF7B72;
+  --term-bg:#010409; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+
+#stage{position:absolute;inset:0;display:grid;place-items:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1rem}
+#deck{width:min(100%,calc((100vh - 5.5rem) * 16 / 9));aspect-ratio:16/9;
+  max-height:calc(100vh - 5.5rem);position:relative;container-type:size}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:4.4cqh 5cqw;gap:2.6cqh;overflow:hidden}
+.slide.on{display:flex}
+
+h1{font-size:6.4cqh;line-height:1.22;margin:0;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:5.1cqh;line-height:1.24;margin:0;font-weight:600;text-wrap:balance}
+.kicker{font-family:var(--font-mono);font-size:2.5cqh;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--cyan);margin:0}
+p{margin:0;font-size:3.3cqh;max-width:52ch;color:var(--ink)}
+p.dim{color:var(--dim)}
+.big{font-size:4.2cqh;font-weight:500;text-wrap:balance;max-width:40ch}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:1.9cqh}
+li{display:flex;gap:1.6cqw;align-items:flex-start;font-size:3.3cqh}
+li::before{content:"";flex:none;width:1.1cqh;height:1.1cqh;margin-top:1.25cqh;
+  border-radius:2px;background:var(--cyan)}
+li.q::before{background:var(--amber)}
+code{font-family:var(--font-mono);font-size:.9em;
+  background:color-mix(in srgb,var(--cyan) 14%,transparent);padding:.05em .3em;border-radius:3px}
+.mono{font-family:var(--font-mono)}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2.2cqh}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.4cqw;align-items:start}
+.cols.mid{align-items:center}
+
+pre{margin:0;background:var(--term-bg);color:var(--term-ink);border-radius:.9cqh;
+  font-family:var(--font-mono);font-size:2.75cqh;line-height:1.62;padding:2.2cqh 2cqw;
+  overflow:auto;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+pre .c{color:#7D8590}
+pre .ok{color:var(--green)}
+pre .bad{color:var(--red)}
+.out{min-height:9cqh}
+button{font-family:var(--font-ui);font-size:2.7cqh;font-weight:600;cursor:pointer;
+  border-radius:.7cqh;padding:.7cqh 1.6cqw;border:1px solid var(--cyan);
+  background:var(--cyan);color:var(--bg)}
+button:focus-visible{outline:.4cqh solid var(--amber);outline-offset:.3cqh}
+.runrow{display:flex;gap:1.4cqw;align-items:center;flex-wrap:wrap}
+.runrow .note{font-size:2.5cqh;color:var(--dim)}
+
+table{border-collapse:collapse;width:100%;font-size:2.9cqh}
+th,td{text-align:left;padding:1.2cqh 1.3cqw;border:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--cyan) 10%,transparent);font-weight:600}
+td.m,th.m{font-family:var(--font-mono);font-size:2.6cqh}
+.keep{color:var(--green);font-weight:600}
+.mut{color:var(--red);font-weight:600}
+
+.rule{border-left:.5cqh solid var(--amber);
+  background:color-mix(in srgb,var(--amber) 11%,transparent);
+  padding:1.8cqh 2cqw;border-radius:0 .7cqh .7cqh 0;font-size:3.2cqh}
+.rule b{color:var(--amber)}
+
+svg{max-width:100%;height:auto;display:block}
+pre.ed{outline:none;cursor:text}
+pre.ed:focus{box-shadow:0 0 0 .35cqh var(--amber)}
+pre.ed::after{content:"แก้ได้";position:absolute;right:1.2cqw;top:.9cqh;font-size:1.9cqh;color:#7D8590;font-family:var(--font-ui)}
+pre.ed{position:relative}
+
+
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;
+  gap:1rem;font-size:.82rem;color:var(--dim);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + .6rem);padding-top:.6rem}
+#bar .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar .nav{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex:none}
+#bar button{font-size:.8rem;padding:.2rem .6rem;border-radius:4px;
+  background:transparent;color:var(--dim);border:1px solid var(--line)}
+#bar button:hover{color:var(--ink)}
+#bar .count{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* กล่องโค้ดยาว ตัวเล็กลงและให้คอลัมน์โค้ดกว้างกว่า */
+.dense pre{font-size:2.35cqh;line-height:1.5;padding:1.7cqh 1.6cqw}
+.dense .out{min-height:6cqh}
+.cols.wide{grid-template-columns:1.35fr 1fr}
+.state{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.phone{border:1px solid var(--line);border-radius:2.2cqh;background:var(--card);padding:2.4cqh 1.6cqw;
+  min-height:34cqh;display:flex;flex-direction:column;gap:1.2cqh;font-size:2.7cqh}
+.phone .h{font-weight:700;font-size:3cqh}
+.phone .s{color:var(--dim)}
+.phone .row{border-bottom:1px solid var(--line);padding-bottom:.8cqh}
+.tag{font-family:var(--font-mono);font-size:2.4cqh;color:var(--cyan)}
+.steps{counter-reset:st;display:grid;gap:1.6cqh}
+.steps li{counter-increment:st}
+.steps li::before{content:counter(st);width:auto;height:auto;margin:0;background:none;color:var(--cyan);
+  font-family:var(--font-mono);font-weight:700;font-size:3cqh;min-width:2.4cqw}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<section class="slide on">
+  <p class="kicker">01418342 · สัปดาห์ 3 · ชุด 1</p>
+  <div class="grow">
+    <h1>รอแบบไม่ให้จอค้าง</h1>
+    <p class="big dim">Promise และ async/await สำหรับคนที่คุ้นกับ C ซึ่งหยุดรอทั้งโปรแกรม</p>
+  </div>
+  <p class="dim" style="font-size:2.7cqh">ชุดที่ 1 ของสอง ตอบสี่กล่องที่เพิ่งเดา แล้วไปทำปฏิบัติการที่ 3 ส่วน ก</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">สิ่งที่เพิ่งเจอ</p>
+  <h2>สี่เรื่องที่ C ไม่เคยทำแบบนี้</h2>
+  <div class="grow">
+    <ul>
+      <li><span>setTimeout ให้รอ 0 มิลลิวินาที แต่ B ยังขึ้นหลัง C</span></li>
+      <li><span>ฟังก์ชันที่ <code>return 100</code> เอาไปบวก 1 แล้วได้ <code>[object Promise]1</code></span></li>
+      <li><span>ฟังก์ชันหยุดรอตรง <code>await</code> แต่บรรทัดข้างนอกทำต่อไปได้</span></li>
+      <li><span>error เกิดใน try แต่ catch จับไม่ได้</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ภาษา C รอแบบหยุดทั้งโปรแกรม</p>
+  <h2>ในแอปมือถือ หยุดรอแบบ C แปลว่าจอค้าง</h2>
+  <div class="grow cols">
+    <pre><span class="c">// C</span>
+printf("กำลังโหลด...\n");
+sleep(3);              <span class="c">// ทั้งโปรแกรมหยุดสามวินาที</span>
+scanf("%d", &amp;n);       <span class="c">// หยุดจนกว่าจะพิมพ์</span>
+printf("เสร็จ\n");</pre>
+    <ul>
+      <li><span>โค้ด JavaScript ของแอปมีคนทำงานอยู่คนเดียว ถ้าคนนั้นหยุดรอ กดปุ่มอะไรก็ไม่ตอบสนอง</span></li>
+      <li><span>ผู้ใช้เห็นแอปนิ่ง ก็คิดว่าแอปค้างแล้วปิดทิ้ง</span></li>
+      <li class="q"><span>JavaScript จึงไม่หยุดรอ แต่ฝากงานไว้ แล้วไปทำอย่างอื่นก่อน</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คนทำงานคนเดียว กับคิวงาน</p>
+  <h2>setTimeout ไม่ได้ทำทันที แต่ไปต่อคิว</h2>
+  <div class="grow cols">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c1" class="ed">console.log('A');
+setTimeout(() =&gt; console.log('B'), 0);
+setTimeout(() =&gt; console.log('D'), 500);
+console.log('C');</pre>
+      <div class="runrow"><button data-run="1">รันดู</button>
+        <span class="note">ตัวเลขสีเทาคือเวลาที่บรรทัดนั้นขึ้น</span></div>
+      <pre class="out" id="o1"><span class="c">รอกดรัน</span></pre>
+    </div>
+    <ul>
+      <li><span>JavaScript ทำงานทีละอย่าง ต้องทำโค้ดที่อยู่ตรงหน้าให้จบก่อน</span></li>
+      <li><span>setTimeout แค่ฝากงานไว้ในคิว ต่อให้เป็น 0 ก็ต้องรอให้งานตรงหน้าจบก่อน</span></li>
+      <li><span>A กับ C อยู่ในงานตรงหน้า B กับ D ไปต่อคิว</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Promise</p>
+  <h2>Promise คือใบรับคิว ได้ทันที แต่ของยังไม่มา</h2>
+  <div class="grow cols wide dense">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c2" class="ed">const wait = (ms, v) =&gt; new Promise(ok =&gt; setTimeout(() =&gt; ok(v), ms));
+
+const p = wait(800, 'ข้าวผัด');
+console.log('ได้ใบรับคิว', p);
+p.then(food =&gt; console.log('ได้', food));
+console.log('ไปนั่งรอที่โต๊ะ');</pre>
+      <div class="runrow"><button data-run="2">รันดู</button></div>
+      <pre class="out" id="o2"><span class="c">รอกดรัน</span></pre>
+    </div>
+    <table style="font-size:2.6cqh">
+      <thead><tr><th>สถานะ</th><th>แปลว่า</th></tr></thead>
+      <tbody>
+        <tr><td class="m">pending</td><td>ยังรออยู่</td></tr>
+        <tr><td class="m">fulfilled</td><td>ได้ของแล้ว</td></tr>
+        <tr><td class="m">rejected</td><td>พัง ได้ error แทนของ</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">async</p>
+  <h2>ฟังก์ชัน async คืน Promise เสมอ ต่อให้เขียน return 100</h2>
+  <div class="grow cols">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c3" class="ed">async function getPrice() {
+  return 100;
+}
+
+const p = getPrice();
+console.log(p + 1);
+console.log(p === 100);
+console.log(await p + 1);</pre>
+      <div class="runrow"><button data-run="3">รันดู</button></div>
+      <pre class="out" id="o3"><span class="c">รอกดรัน</span></pre>
+    </div>
+    <ul>
+      <li><span>คนเรียกได้ใบรับคิว ไม่ได้เลข 100</span></li>
+      <li><span>Promise บวกเลขได้ <code>[object Promise]1</code> ไม่มี error เตือน</span></li>
+      <li class="q"><span>อยากได้ค่าข้างในต้อง <code>await</code> ก่อนใช้</span></li>
+      <li><span>กล่องนี้ใช้ <code>await</code> ข้างนอกได้ ในงานจริงต้องอยู่ในฟังก์ชัน async</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">await</p>
+  <h2>await หยุดเฉพาะฟังก์ชันนี้ คนอื่นทำงานต่อได้</h2>
+  <div class="grow cols wide dense">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c4" class="ed">const wait = (ms) =&gt; new Promise(ok =&gt; setTimeout(ok, ms));
+
+async function cook() {
+  console.log('เริ่มหุงข้าว');
+  await wait(600);
+  console.log('ข้าวสุก');
+}
+
+cook();
+console.log('ระหว่างรอ ไปล้างจาน');</pre>
+      <div class="runrow"><button data-run="4">รันดู</button></div>
+      <pre class="out" id="o4"><span class="c">รอกดรัน</span></pre>
+    </div>
+    <ul>
+      <li><span>ถึง <code>await</code> ฟังก์ชัน cook พักไว้ก่อน แล้วคืนการทำงานให้คนเรียก</span></li>
+      <li><span>บรรทัดล้างจานจึงขึ้นก่อนข้าวสุก</span></li>
+      <li><span>ต่างจาก <code>sleep</code> ใน C ที่หยุดทั้งโปรแกรม</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">then กับ await</p>
+  <h2>สองแบบนี้ทำงานเหมือนกัน</h2>
+  <div class="grow cols">
+    <pre><span class="c">// แบบ then ที่จะเจอในเอกสารเก่า</span>
+function showName(id) {
+  return getUser(id)
+    .then(u =&gt; console.log(u.name))
+    .catch(e =&gt; console.log('ไม่พบ'));
+}</pre>
+    <pre><span class="c">// แบบ await ที่ใช้ในวิชานี้</span>
+async function showName(id) {
+  try {
+    const u = await getUser(id);
+    console.log(u.name);
+  } catch (e) {
+    console.log('ไม่พบ');
+  }
+}</pre>
+  </div>
+  <p class="dim" style="font-size:2.8cqh">แบบ await อ่านจากบนลงล่างเหมือนโค้ด C ที่เคยเขียน แต่ต้องอยู่ในฟังก์ชันที่มีคำว่า async</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">error</p>
+  <h2>try/catch จับ error ของ Promise ได้ ต่อเมื่อมี await</h2>
+  <div class="grow cols wide dense">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c5" class="ed">async function boom() {
+  throw new Error('พัง');
+}
+
+try {
+  boom();
+  console.log('ไม่พัง?');
+} catch (e) {
+  console.log('จับได้ 1', e.message);
+}
+
+try {
+  await boom();
+} catch (e) {
+  console.log('จับได้ 2', e.message);
+}</pre>
+      <div class="runrow"><button data-run="5">รันดู</button></div>
+    </div>
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre class="out" id="o5"><span class="c">รอกดรัน</span></pre>
+      <ul style="gap:1.2cqh">
+        <li style="font-size:2.8cqh"><span>อันแรก <code>boom()</code> คืนใบรับคิวมาทันที try เลยจบไปก่อนที่ error จะเกิด</span></li>
+        <li style="font-size:2.8cqh"><span>error เลยหลุดออกไปโดยไม่มีใครจับ ในแอปแปลว่าสถานะค้างอยู่อย่างนั้น</span></li>
+        <li class="q" style="font-size:2.8cqh"><span>อันที่สองรอให้ Promise พังข้างใน try จึงจับได้</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ทีละคน หรือ พร้อมกัน</p>
+  <h2>งานที่ไม่ต้องรอกัน ให้เริ่มพร้อมกันด้วย Promise.all</h2>
+  <div class="grow cols wide dense">
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre id="c6" class="ed">const wait = (ms, v) =&gt; new Promise(ok =&gt; setTimeout(() =&gt; ok(v), ms));
+
+const a = [];
+for (const name of ['มะลิ', 'ต้นกล้า', 'ใบเตย']) {
+  a.push(await wait(300, name));
+}
+console.log('ทีละคน', a);
+
+const b = await Promise.all([
+  wait(300, 'มะลิ'), wait(100, 'ต้นกล้า'), wait(200, 'ใบเตย'),
+]);
+console.log('พร้อมกัน', b);</pre>
+      <div class="runrow"><button data-run="6">รันดู</button></div>
+    </div>
+    <div style="display:grid;gap:1.6cqh;min-width:0">
+      <pre class="out" id="o6"><span class="c">รอกดรัน</span></pre>
+      <ul style="gap:1.2cqh">
+        <li style="font-size:2.8cqh"><span>ทีละคนใช้เวลารวมของทุกคน ดูเวลาบรรทัดแรก</span></li>
+        <li style="font-size:2.8cqh"><span>พร้อมกันใช้เวลาเท่าคนที่ช้าที่สุด ดูส่วนต่างของสองบรรทัด</span></li>
+        <li class="q" style="font-size:2.8cqh"><span>ต้นกล้าเสร็จก่อน แต่ผลยังเรียงตามลำดับที่ส่งเข้าไป</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">สรุป</p>
+  <h2>สี่อย่างที่ต้องใช้ในแล็บวันนี้</h2>
+  <div class="grow">
+    <table>
+      <thead><tr><th>อยากทำ</th><th>เขียน</th><th>ถ้าลืม</th></tr></thead>
+      <tbody>
+        <tr><td>ใช้ await ในฟังก์ชัน</td><td class="m">async function f() { … }</td><td>error ไวยากรณ์ตั้งแต่ยังไม่รัน</td></tr>
+        <tr><td>ได้ค่าจาก Promise</td><td class="m">const u = await getUser(id);</td><td><code>undefined</code> หรือ <code>[object Promise]</code> ไม่มี error เตือน</td></tr>
+        <tr><td>จับ error ของ Promise</td><td class="m">try { await … } catch (e) { … }</td><td>error หลุด ไม่มีใครจับ</td></tr>
+        <tr><td>รอหลายงานพร้อมกัน</td><td class="m">await Promise.all([ … ])</td><td>ช้าเท่ากับผลรวมของทุกงาน</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="grow">
+    <p class="kicker">ต่อจากนี้</p>
+    <h2>ไปทำปฏิบัติการที่ 3 ส่วน ก</h2>
+    <ul style="gap:1.6cqh">
+      <li><span>โหลด <code>lab03-async.zip</code> จากหน้าสัปดาห์ 3 แตกไว้ที่ไดรฟ์ D</span></li>
+      <li><span>รัน <code>npm ci</code> ครั้งเดียว แล้ว <code>npm run check</code></span></li>
+      <li><span>ตอนนี้ทำแค่ <code>src/shop.js</code> 10 ข้อ ส่วน ข และ ค ตกอยู่ไม่ต้องสนใจ</span></li>
+      <li class="q"><span>ข้อที่จับเวลา ตัวตรวจรอจริง ใช้เวลาไม่กี่วินาที</span></li>
+    </ul>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <span class="who"><a href="../week03.html" style="color:var(--cyan)">&larr; สัปดาห์ 3</a> · บรรยายชุด 1 รอแบบไม่ให้จอค้าง · <a href="week03b.html" style="color:var(--cyan)">ชุด 2 &rarr;</a></span>
+  <span class="nav">
+    <button id="prev" aria-label="สไลด์ก่อนหน้า">←</button>
+    <span class="count"><span id="cur">1</span> / <span id="tot">12</span></span>
+    <button id="next" aria-label="สไลด์ถัดไป">→</button>
+  </span>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  document.getElementById('tot').textContent = slides.length;
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    document.getElementById('cur').textContent = i + 1;
+    try { location.hash = 's' + (i + 1); } catch (e) {}
+  }
+
+  document.getElementById('next').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('prev').addEventListener('click', function () { go(i - 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || e.target.isContentEditable)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // โค้ดของแต่ละกล่องรัน โดยอ่านจาก <pre> ที่คู่กัน
+  // รันแบบ async เพื่อให้ใช้ await ได้ และผลจาก setTimeout หรือ Promise ที่มาทีหลังขึ้นตามมาเองพร้อมเวลา
+  function show(v) {
+    if (typeof v === 'string') return v;
+    if (v === undefined) return 'undefined';
+    if (v === null) return 'null';
+    if (v && typeof v.then === 'function') return 'Promise { … }';
+    if (v instanceof Error) return v.name + ': ' + v.message;
+    if (Array.isArray(v)) return '[' + v.map(show).join(', ') + ']';
+    if (typeof v === 'object') { try { return JSON.stringify(v); } catch (e) { return String(v); } }
+    return String(v);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var runSeq = 0;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-run]');
+    if (!b) return;
+    var n = b.dataset.run;
+    // อ่านโค้ดจากกล่อง ถ้ามีการแก้สด บรรทัดใหม่อาจมาเป็น <br> จึงแปลงกลับเป็นขึ้นบรรทัดก่อน
+    var box = document.getElementById('c' + n).cloneNode(true);
+    box.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+    var src = box.textContent;
+    var out = document.getElementById('o' + n);
+    var my = ++runSeq, t0 = performance.now(), lines = [];
+    function stamp() {
+      var s = (performance.now() - t0) / 1000;
+      return s >= 0.05 ? ' <span class="c">· ' + s.toFixed(1) + ' วิ</span>' : '';
+    }
+    function add(html) {
+      if (my !== runSeq) return;
+      lines.push(html);
+      out.innerHTML = lines.join('\n');
+    }
+    function fail(e, tag) {
+      add('<span class="bad">✗ ' + (tag || '') + esc(show(e)) + '</span>' + stamp());
+    }
+    var fake = { log: function () {
+      add('<span class="ok">▸</span> ' + esc(Array.prototype.map.call(arguments, show).join(' ')) + stamp());
+    } };
+    fake.info = fake.warn = fake.error = fake.log;
+    function onRej(e) { e.preventDefault(); fail(e.reason, 'ไม่มีใครจับ error นี้  '); }
+    window.addEventListener('unhandledrejection', onRej);
+    setTimeout(function () { window.removeEventListener('unhandledrejection', onRej); }, 6000);
+    out.innerHTML = '<span class="c">กำลังรัน…</span>';
+    var p;
+    try { p = new Function('console', '"use strict";\nreturn (async () => {\n' + src + '\n})();')(fake); }
+    catch (e) { fail(e); return; }
+    p.then(null, function (e) { fail(e); });
+    setTimeout(function () {
+      if (my === runSeq && !lines.length) out.innerHTML = '<span class="c">ไม่มี console.log ให้แสดง</span>';
+    }, 1500);
+  });
+
+
+  // กล่องโค้ดที่มีคลาส ed แก้สดหน้าห้องได้ แล้วกดรันซ้ำ
+  document.querySelectorAll('pre.ed').forEach(function (el) {
+    try { el.contentEditable = 'plaintext-only'; } catch (e) { el.contentEditable = 'true'; }
+    if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+    el.spellcheck = false;
+    el.setAttribute('aria-label', 'โค้ดที่แก้ได้');
+  });
+
+  var m = /^#s(\d+)$/.exec(location.hash || '');
+  go(m ? Number(m[1]) - 1 : 0);
+  window.addEventListener('hashchange', function () {
+    var h = /^#s(\d+)$/.exec(location.hash || '');
+    if (h && Number(h[1]) - 1 !== i) go(Number(h[1]) - 1);
+  });
+})();
+</script>
+</body>
+</html>
