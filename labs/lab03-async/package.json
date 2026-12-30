@@ -1,0 +1,11 @@
+{
+  "name": "lab03-async",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "01418342 ปฏิบัติการที่ 3 - Promise และ async/await",
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -15,9 +15,9 @@ docs/                  รากของ GitHub Pages  (ตั้งที่ S
   slides/              สไลด์บรรยาย เปิดในเบราว์เซอร์ เลื่อนด้วยลูกศร
   files/               ไฟล์ที่นิสิตดาวน์โหลด (zip และใบแล็บ) สร้างจาก tools/build-zips.sh
 drafts/                สัปดาห์ที่ทำเสร็จแล้วแต่ยังไม่ปล่อย  โครงข้างในเหมือน docs/
-  week02.html          พอถึงคาบ ย้ายไฟล์ในนี้เข้า docs/ ตามตำแหน่งเดิม
-  slides/week02.html   สไลด์ชุด 1 ตัวแปรเก็บอะไร
-  slides/week02b.html  สไลด์ชุด 2 เขียนแบบคืนของใหม่
+  week03.html          พอถึงคาบ ย้ายไฟล์ในนี้เข้า docs/ ตามตำแหน่งเดิม
+  slides/week03.html   สไลด์ชุด 1 รอแบบไม่ให้จอค้าง
+  slides/week03b.html  สไลด์ชุด 2 เอา async เข้าแอป
   files/               zip และใบแล็บของสัปดาห์ที่ยังไม่ปล่อย
 labs/                  ซอร์สของโปรเจกต์ตั้งต้นแต่ละสัปดาห์  แก้ที่นี่
 tools/build-zips.sh    บีบอัด labs/ ทุกตัวไปไว้ที่ docs/files/ (หรือ drafts/files/ ถ้า zip อยู่ที่นั่น)
@@ -30,11 +30,11 @@ tools/build-zips.sh    บีบอัด labs/ ทุกตัวไปไว�
 ## ขั้นตอนเมื่อแก้โปรเจกต์ตั้งต้น
 
 ```bash
-# แก้ไฟล์ใน labs/lab02-js-bridge/ ตามต้องการ
-cd labs/lab02-js-bridge && npm run check   # ทดสอบกับไฟล์ตั้งต้น ควรไม่ผ่าน
+# แก้ไฟล์ใน labs/lab03-async/ ตามต้องการ
+cd labs/lab03-async && npm run check   # ทดสอบกับไฟล์ตั้งต้น ควรไม่ผ่าน
 cd ../..
 ./tools/build-zips.sh                      # สร้าง zip ใหม่
-git add -A && git commit -m "ปรับปฏิบัติการที่ 2"
+git add -A && git commit -m "ปรับปฏิบัติการที่ 3"
 git push
 ```
 
